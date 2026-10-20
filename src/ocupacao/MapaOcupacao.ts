@@ -1,21 +1,23 @@
 export class MapaOcupacao {
-  private ocupacoes: { quarto: number; entrada: Date; saida: Date }[] = [];
+  private static instancia: MapaOcupacao;
+  private quartosOcupados: number[] = [];
 
-  estaLivre(quarto: number, entrada: Date, saida: Date): boolean {
-    for (const o of this.ocupacoes) {
-      if (o.quarto === quarto && entrada < o.saida && saida > o.entrada) {
-        return false;
-      }
+  private constructor() {}
+
+  static obterInstancia(): MapaOcupacao {
+    if (!MapaOcupacao.instancia) {
+      MapaOcupacao.instancia = new MapaOcupacao();
     }
+    return MapaOcupacao.instancia;
+  }
+
+  ocupar(quarto: number): boolean {
+    if (this.quartosOcupados.includes(quarto)) {
+      console.log(`Quarto ${quarto} já está ocupado`);
+      return false;
+    }
+    this.quartosOcupados.push(quarto);
+    console.log(`Quarto ${quarto} reservado`);
     return true;
   }
-
-  ocupar(quarto: number, entrada: Date, saida: Date): void {
-    if (!this.estaLivre(quarto, entrada, saida)) {
-      throw new Error(`Quarto ${quarto} já está ocupado nesse período`);
-    }
-    this.ocupacoes.push({ quarto, entrada, saida });
-  }
 }
-
-

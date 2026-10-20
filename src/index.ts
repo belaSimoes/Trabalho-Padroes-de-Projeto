@@ -1,9 +1,8 @@
 import { MapaOcupacao } from "./ocupacao/MapaOcupacao";
 
-const mapaRecepcao1 = new MapaOcupacao();
-const mapaRecepcao2 = new MapaOcupacao();
+const mapa1 = MapaOcupacao.obterInstancia();
+const mapa2 = MapaOcupacao.obterInstancia();
+console.log("É o mesmo mapa?", mapa1 === mapa2);
 
-mapaRecepcao1.ocupar(101, new Date(2026, 10, 5), new Date(2026, 10, 8));
-mapaRecepcao2.ocupar(101, new Date(2026, 10, 5), new Date(2026, 10, 8));
-
-console.log("Quarto 101 reservado duas vezes no mesmo período: overbooking!");
+mapa1.ocupar(101);
+mapa2.ocupar(101);
