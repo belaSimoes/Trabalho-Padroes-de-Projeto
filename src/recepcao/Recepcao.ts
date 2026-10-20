@@ -1,11 +1,10 @@
-import { ComunicadoEmail, ComunicadoWhatsApp } from "../confirmacao/Comunicado";
+import { CanalConfirmacao } from "../confirmacao/CanalConfirmacao";
 
 export class Recepcao {
-  confirmarReserva(canal: string, mensagem: string): void {
-    if (canal === "email") {
-      new ComunicadoEmail().enviar(mensagem);
-    } else if (canal === "whatsapp") {
-      new ComunicadoWhatsApp().enviar(mensagem);
-    }
+  constructor(private canal: CanalConfirmacao) {}
+
+  confirmarReserva(mensagem: string): void {
+    const comunicado = this.canal.criarComunicado();
+    comunicado.enviar(mensagem);
   }
 }
