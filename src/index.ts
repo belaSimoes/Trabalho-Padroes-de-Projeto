@@ -22,3 +22,16 @@ recepcaoParticular.registrar(reserva2);
 console.log("\n--- Tentando o quarto 101 de novo ---");
 const reserva3 = new ReservaBuilder().hospede("João").quarto(101).diarias(1).build();
 recepcaoParticular.registrar(reserva3);
+
+console.log("\n--- Excursão ---");
+const modelo = new ReservaBuilder().hospede("Escola Azul").quarto(201).diarias(2).cafeDaManha().acompanhante("Professora Lia").build();
+const copia = modelo.clone();
+copia.hospede = "Escola Azul - grupo 2";
+copia.quarto = 202;
+copia.acompanhantes.push("Professor Rui");
+
+console.log("Acompanhantes do modelo:", modelo.acompanhantes);
+console.log("Acompanhantes da cópia:", copia.acompanhantes);
+
+recepcaoParticular.registrar(modelo);
+recepcaoParticular.registrar(copia);

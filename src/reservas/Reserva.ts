@@ -11,4 +11,12 @@ export class Reserva {
     if (this.transfer) total += 80;
     return total;
   }
+
+  clone(): Reserva {
+    const copia = new Reserva(this.hospede, this.quarto, this.diarias);
+    copia.cafeDaManha = this.cafeDaManha;
+    copia.transfer = this.transfer;
+    copia.acompanhantes = [...this.acompanhantes];
+    return copia;
+  }
 }
