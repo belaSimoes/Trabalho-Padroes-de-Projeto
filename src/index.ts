@@ -1,6 +1,7 @@
 import { MapaOcupacao } from "./ocupacao/MapaOcupacao";
 import { Recepcao } from "./recepcao/Recepcao";
 import { CanalEmail, CanalWhatsApp } from "./confirmacao/CanalConfirmacao";
+import { ReservaBuilder } from "./reservas/ReservaBuilder";
 
 const mapa1 = MapaOcupacao.obterInstancia();
 const mapa2 = MapaOcupacao.obterInstancia();
@@ -14,3 +15,6 @@ recepcaoEmail.confirmarReserva("Reserva do quarto 101 confirmada");
 
 const recepcaoWhatsApp = new Recepcao(new CanalWhatsApp());
 recepcaoWhatsApp.confirmarReserva("Reserva do quarto 101 confirmada");
+
+const reserva = new ReservaBuilder().hospede("Ana").quarto(102).diarias(3).cafeDaManha().build();
+console.log(reserva);
