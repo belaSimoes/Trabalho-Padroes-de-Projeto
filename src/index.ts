@@ -1,20 +1,24 @@
 import { MapaOcupacao } from "./ocupacao/MapaOcupacao";
 import { Recepcao } from "./recepcao/Recepcao";
 import { CanalEmail, CanalWhatsApp } from "./confirmacao/CanalConfirmacao";
+import { FabricaEstadiaEmpresa, FabricaEstadiaParticular } from "./estadia/Estadia";
 import { ReservaBuilder } from "./reservas/ReservaBuilder";
 
 const mapa1 = MapaOcupacao.obterInstancia();
 const mapa2 = MapaOcupacao.obterInstancia();
 console.log("É o mesmo mapa?", mapa1 === mapa2);
 
-mapa1.ocupar(101);
-mapa2.ocupar(101);
+const recepcaoEmpresa = new Recepcao(new CanalEmail(), new FabricaEstadiaEmpresa());
+const recepcaoParticular = new Recepcao(new CanalWhatsApp(), new FabricaEstadiaParticular());
 
-const recepcaoEmail = new Recepcao(new CanalEmail());
-recepcaoEmail.confirmarReserva("Reserva do quarto 101 confirmada");
+console.log("\n--- Reserva corporativa ---");
+const reserva1 = new ReservaBuilder().hospede("Carlos").quarto(101).diarias(3).cafeDaManha().build();
+recepcaoEmpresa.registrar(reserva1);
 
-const recepcaoWhatsApp = new Recepcao(new CanalWhatsApp());
-recepcaoWhatsApp.confirmarReserva("Reserva do quarto 101 confirmada");
+console.log("\n--- Reserva particular ---");
+const reserva2 = new ReservaBuilder().hospede("Ana").quarto(102).diarias(2).transfer().build();
+recepcaoParticular.registrar(reserva2);
 
-const reserva = new ReservaBuilder().hospede("Ana").quarto(102).diarias(3).cafeDaManha().build();
-console.log(reserva);
+console.log("\n--- Tentando o quarto 101 de novo ---");
+const reserva3 = new ReservaBuilder().hospede("João").quarto(101).diarias(1).build();
+recepcaoParticular.registrar(reserva3);
