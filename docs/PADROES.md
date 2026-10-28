@@ -1,3 +1,4 @@
+
 # Padrões usados no sistema
 
 ## Singleton
@@ -37,3 +38,13 @@ Por quê: o clone cria uma reserva nova e copia a lista com [...this.acompanhant
 
 ## Como os padrões se juntam
 O Builder monta a reserva. A Recepcao registra: usa o MapaOcupacao (Singleton) pra bloquear o quarto, a fábrica da estadia (Abstract Factory) pra cobrança e comprovante, e o canal (Factory Method) pra confirmação. Na excursão a reserva feita pelo Builder é clonada (Prototype) e registrada do mesmo jeito.
+
+## Facade
+Onde: src/fachada/SistemaReservasFacade.ts
+
+Problema: para registrar uma reserva, o cliente precisa conhecer o construtor de reservas e a recepção, além de fornecer os componentes de confirmação e cobrança. Isso expõe etapas internas do processo.
+
+Por quê: SistemaReservasFacade oferece uma entrada simples por meio do método reservar. Ela monta a reserva com ReservaBuilder e encaminha o registro para Recepcao, que coordena ocupação, cobrança, comprovante e confirmação. O cliente não precisa chamar cada componente do fluxo separadamente.
+
+## Como o Facade se integra aos outros padrões
+O cliente chama SistemaReservasFacade para reservar. O Facade usa Builder para montar a reserva e Recepcao para processá-la. A Recepcao continua usando Singleton para o mapa de ocupação, Abstract Factory para cobrança e comprovante, e Factory Method para o comunicado. O Prototype continua disponível para criar cópias de reservas de excursões.
